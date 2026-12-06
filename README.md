@@ -4,14 +4,15 @@ A browser-based Indian cricket player guessing game. Think of an Indian internat
 
 ## Play online
 
-Once GitHub Pages is enabled for this repository, the game will be available at:
+The live game is published on GitHub Pages at:
 
 **https://fire-beast.github.io/Mini-Cricket-Akinator/**
 
 ## Features
 
 - Responsive interface for desktop and mobile
-- Adaptive questions that aim to split the remaining player pool
+- Adaptive questions that choose the most useful available split
+- Unknown player facts are not treated as false answers
 - Yes, No, and Not sure answers
 - Previous-question navigation
 - Alternative guesses when the first guess is wrong
@@ -33,7 +34,7 @@ The app is built with plain HTML, CSS, and JavaScript, so there are no dependenc
 
 ## Notes
 
-The player pool is a curated set of Indian international cricketers, including men and women, past and present. It is not connected to a live squad or statistics API. Player attributes are simplified for the guessing experience and may need periodic review.
+The player pool is a curated set of Indian international cricketers, including men and women, past and present. It is not exhaustive and is not connected to a live squad or statistics API. Some historical franchise and career attributes are manually curated and should be periodically reviewed.
 
 ## Deployment with GitHub Pages
 
