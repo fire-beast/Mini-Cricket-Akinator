@@ -1,2 +1,44 @@
-# Mini-Cricket-Akinator
-Its a game where you can think of any current Indian cricket team player and it will ask you questions and based on that it will predict the name you have chosen.
+# Mini Cricket Akinator 🏏
+
+A browser-based Indian cricket player guessing game. Think of an Indian international cricketer and answer a series of adaptive yes/no questions while Cricket Mind tries to guess the player.
+
+## Play online
+
+Once GitHub Pages is enabled for this repository, the game will be available at:
+
+**https://fire-beast.github.io/Mini-Cricket-Akinator/**
+
+## Features
+
+- Responsive interface for desktop and mobile
+- Adaptive questions that aim to split the remaining player pool
+- Yes, No, and Not sure answers
+- Previous-question navigation
+- Alternative guesses when the first guess is wrong
+- No account, backend, build step, or API key required
+
+## Run locally
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+
+The app is built with plain HTML, CSS, and JavaScript, so there are no dependencies to install.
+
+## Project structure
+
+- `index.html` — app structure and accessible controls
+- `styles.css` — responsive styling and animations
+- `app.js` — player data, adaptive question selection, and game state
+- `akinator_main.cpp` — original console version retained for reference
+
+## Notes
+
+The player pool is a curated set of Indian international cricketers, including men and women, past and present. It is not connected to a live squad or statistics API. Player attributes are simplified for the guessing experience and may need periodic review.
+
+## Deployment with GitHub Pages
+
+In the repository, open **Settings → Pages** and select **Deploy from a branch**, then choose **main** and **/(root)**. Save. GitHub Pages serves the root `index.html` as the site entry point. See the [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+---
+
+Built by [fire-beast](https://github.com/fire-beast).
