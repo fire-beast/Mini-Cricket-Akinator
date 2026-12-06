@@ -19,6 +19,7 @@
   // Men's all-rounders
   add("Hardik Pandya|Ravichandran Ashwin|Riyan Parag|Nitish Kumar Reddy|Deepak Hooda|Kapil Dev|Yusuf Pathan|Harbhajan Singh|Ajit Agarkar|Stuart Binny|Kedar Jadhav|Vijay Shankar|Ravindra Jadeja|Axar Patel|Washington Sundar|Shardul Thakur|Shivam Dube|Krunal Pandya|Venkatesh Iyer|Irfan Pathan|Manoj Prabhakar|Madan Lal|Ravi Shastri|Yuvraj Singh|Kris Srikkanth", "M","A","R","P");
   add("Ravindra Jadeja|Axar Patel|Washington Sundar|Abhishek Sharma|Shivam Dube|Krunal Pandya|Venkatesh Iyer|Irfan Pathan|Yuvraj Singh|Robin Singh", "M","A","L","S");
+  add("Pooja Vastrakar", "F","A","R","P");
   add("Ravichandran Ashwin|Harbhajan Singh|Yusuf Pathan|Riyan Parag|Deepak Hooda|Kedar Jadhav|Ravi Shastri|Kris Srikkanth", "M","A","R","S");
   add("Ravindra Jadeja|Axar Patel|Washington Sundar|Abhishek Sharma|Krunal Pandya", "M","A","L","S");
   // Men's pace bowlers
@@ -56,6 +57,10 @@
   set("Ishan Kishan",{batting:"L"});
   set("Rishabh Pant",{batting:"L"});
   set("Yastika Bhatia",{batting:"L"});
+  set("Parthiv Patel",{batting:"L"});
+  set("Ravi Shastri",{batting:"L"});
+  set("Anjum Chopra",{batting:"L"});
+  set("Mankad Vinoo",{name:"Vinoo Mankad",role:"A",batting:"L",bowling:"S"});
   // Eligibility is known even when a specific franchise history is not.
   Object.values(byName).forEach(player => { if (player.gender === "F") player.ipl = []; else player.wpl = []; });
   // Better-known batting positions and India captaincy facts.
