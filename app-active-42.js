@@ -18,10 +18,9 @@ const bank = [
   {id:"centuries-80",category:"CAREER RECORDS",text:"Has your player scored 80 or more international centuries?",get:p=>p.internationalCenturies80,priority:11,weight:1.6},
   {id:"tests-100",category:"CAREER RECORDS",text:"Has your player played 100 or more Test matches for India?",get:p=>p.testMatches100,priority:12,weight:1.4},
   {id:"rcb-captain",category:"INDIAN PREMIER LEAGUE",text:"Has your player captained Royal Challengers Bengaluru in the IPL?",get:p=>p.iplCaptainRCB,priority:13,weight:1.3},
-  {id:"ipl-title",category:"INDIAN PREMIER LEAGUE",text:"Has your player won an IPL title as a player?",get:p=>p.iplTitle,priority:11},
+
   ...["Delhi","Mumbai","Karnataka","Punjab","Maharashtra","Tamil Nadu","Baroda","Uttar Pradesh","Bengal","Gujarat","Haryana"].map((state,i)=>({id:"state-"+state,category:"DOMESTIC CRICKET",text:"Has your player represented "+state+" in domestic cricket?",get:p=>p.domesticState===state,priority:20+i})),
-  ...["CSK","MI","RCB","KKR","DC","SRH","GT","RR","PBKS","LSG"].map((team,i)=>({id:"ipl-"+team,category:"INDIAN PREMIER LEAGUE",text:"Has your player represented "+({CSK:"Chennai Super Kings",MI:"Mumbai Indians",RCB:"Royal Challengers Bengaluru",KKR:"Kolkata Knight Riders",DC:"Delhi Capitals",SRH:"Sunrisers Hyderabad",GT:"Gujarat Titans",RR:"Rajasthan Royals",PBKS:"Punjab Kings",LSG:"Lucknow Super Giants"}[team])+" in the IPL?",get:p=>p.gender==="F"?false:Array.isArray(p.ipl)?p.ipl.includes(team):null,priority:40+i})),
-  ...["2000s","2010s","2020s"].map((era,i)=>({id:"era-"+era,category:"CAREER ERA",text:"Did your player make their senior international debut in the "+era+"?",get:p=>p.debutEra===era,priority:60+i}))
+  ...["2000s","2010s","2020s"].map((era,i)=>({id:"era-"+era,category:"CAREER ERA",text:"Was your player’s first-ever senior international appearance for India in the "+era+"?",get:p=>p.debutEra===era,priority:60+i,weight:1.25}))
 ];
 let candidates=[],asked=[],history=[],answerLog=[],questionNumber=0,currentQuestion=null,guessedPlayer=null,eliminated=new Set();
 function showPanel(id){panels.forEach(p=>$(p).classList.toggle("hidden",p!==id));}
