@@ -38,13 +38,20 @@
 
   const unique = new Map();
   players.forEach(player => {
-    // A player's role and handedness are set once; explicit keeper records take priority.
     const old = unique.get(player.name);
-    if (!old || player.role === "K") unique.set(player.name, player);
+    if (!old) unique.set(player.name, player);
+    else if (player.role === "K") {
+      // Preserve the first batting-hand record while enriching the role as keeper.
+      old.role = "K";
+      old.keeper = true;
+    }
   });
   const byName = Object.fromEntries([...unique.values()].map(p => [p.name,p]));
-
-  const set = (name, values) => Object.assign(byName[name], values);
+  const set = (name, values) => { if (byName[name]) Object.assign(byName[name], values); };
+  // Correct left-handed keepers whose first role record was entered with a default hand.
+  set("Ishan Kishan",{batting:"L"});
+  set("Rishabh Pant",{batting:"L"});
+  set("Yastika Bhatia",{batting:"L"});
   // Better-known batting positions and India captaincy facts.
   ["Rohit Sharma","Shubman Gill","Ruturaj Gaikwad","KL Rahul","Shikhar Dhawan","Mayank Agarwal","Prithvi Shaw","Yashasvi Jaiswal","Abhishek Sharma","Sachin Tendulkar","Sourav Ganguly","Virender Sehwag","Gautam Gambhir","Sunil Gavaskar","Kris Srikkanth","Mithali Raj","Smriti Mandhana","Shafali Verma","Punam Raut","Pratika Rawal"].forEach(n => { if (byName[n]) byName[n].opener = true; });
   ["Rohit Sharma","Virat Kohli","Shubman Gill","Ruturaj Gaikwad","KL Rahul","Hardik Pandya","Suryakumar Yadav","MS Dhoni","Sachin Tendulkar","Rahul Dravid","Sourav Ganguly","Virender Sehwag","Gautam Gambhir","Kapil Dev","Mohammad Azharuddin","Sunil Gavaskar","Mithali Raj","Harmanpreet Kaur","Smriti Mandhana","Jhulan Goswami","Anjum Chopra"].forEach(n => { if (byName[n]) byName[n].captain = true; });
