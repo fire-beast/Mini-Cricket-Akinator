@@ -1,0 +1,90 @@
+/* Cricket Mind knowledge base.
+   Curated Indian international players. ? values remain unknown, never treated as "No".
+   Team affiliations are historical IPL/WPL appearances where entered.
+   See README.md for data scope and source notes. */
+(() => {
+  const players = [];
+  const add = (names, gender, role, batting, bowling) => {
+    names.split("|").filter(Boolean).forEach(name => players.push({
+      name, gender, role, batting, bowling, keeper: role === "K" ? true : role === "B" || role === "A" || role === "W" ? false : null,
+      opener: null, captain: null, ipl: null, wpl: null
+    }));
+  };
+  // Men's international batters
+  add("Virat Kohli|Rohit Sharma|Shubman Gill|Ruturaj Gaikwad|Ajinkya Rahane|Cheteshwar Pujara|Murali Vijay|Mayank Agarwal|Prithvi Shaw|Rahul Tripathi|Shreyas Iyer|Suryakumar Yadav|Aakash Chopra|Wasim Jaffer|VVS Laxman|Mohammad Azharuddin|Dilip Vengsarkar|Sunil Gavaskar|Kris Srikkanth|Navjot Singh Sidhu|Sanjay Manjrekar|Mohammad Kaif|Hanuma Vihari|Ambati Rayudu|Manish Pandey|Yashasvi Jaiswal|Sai Sudharsan|Abhishek Sharma|Rinku Singh|Tilak Varma|Shikhar Dhawan|Gautam Gambhir|Virender Sehwag|Sachin Tendulkar", "M","B","R","N");
+  add("Sourav Ganguly|Gautam Gambhir|Shikhar Dhawan|Yashasvi Jaiswal|Rinku Singh|Tilak Varma|Sai Sudharsan|Suresh Raina|Vinod Kambli|Yuvraj Singh|Robin Singh|Gautam Gambhir|Ravindra Jadeja|Rishabh Pant", "M","B","L","N");
+  // Specialist wicketkeepers
+  add("MS Dhoni|Dinesh Karthik|Sanju Samson|Rishabh Pant|Ishan Kishan|KL Rahul|Robin Uthappa|Parthiv Patel|Wriddhiman Saha|Naman Ojha|Kiran More|Syed Kirmani|Farokh Engineer|Nayan Mongia", "M","K","R","N");
+  add("Rishabh Pant|Ishan Kishan|Parthiv Patel", "M","K","L","N");
+  // Men's all-rounders
+  add("Hardik Pandya|Ravichandran Ashwin|Riyan Parag|Nitish Kumar Reddy|Deepak Hooda|Kapil Dev|Yusuf Pathan|Harbhajan Singh|Ajit Agarkar|Stuart Binny|Kedar Jadhav|Vijay Shankar|Ravindra Jadeja|Axar Patel|Washington Sundar|Shardul Thakur|Shivam Dube|Krunal Pandya|Venkatesh Iyer|Irfan Pathan|Manoj Prabhakar|Madan Lal|Ravi Shastri|Yuvraj Singh|Kris Srikkanth", "M","A","R","P");
+  add("Ravindra Jadeja|Axar Patel|Washington Sundar|Abhishek Sharma|Shivam Dube|Krunal Pandya|Venkatesh Iyer|Irfan Pathan|Yuvraj Singh|Robin Singh", "M","A","L","S");
+  add("Ravichandran Ashwin|Harbhajan Singh|Yusuf Pathan|Riyan Parag|Deepak Hooda|Kedar Jadhav|Ravi Shastri|Kris Srikkanth", "M","A","R","S");
+  add("Ravindra Jadeja|Axar Patel|Washington Sundar|Abhishek Sharma|Krunal Pandya", "M","A","L","S");
+  // Men's pace bowlers
+  add("Jasprit Bumrah|Mohammed Shami|Mohammed Siraj|Deepak Chahar|Bhuvneshwar Kumar|Harshal Patel|Avesh Khan|Prasidh Krishna|Mukesh Kumar|Akash Deep|Harshit Rana|Umesh Yadav|Ishant Sharma|Ashish Nehra|Munaf Patel|S Sreesanth|Praveen Kumar|Vinay Kumar|Javagal Srinath|Venkatesh Prasad|Zaheer Khan|RP Singh|T Natarajan|Arshdeep Singh|Sandeep Sharma|Irfan Pathan|Kapil Dev|Ajit Agarkar|Shardul Thakur|Venkatesh Iyer|Nitish Kumar Reddy", "M","W","R","P");
+  add("Zaheer Khan|RP Singh|T Natarajan|Arshdeep Singh|Irfan Pathan", "M","W","L","P");
+  // Men's spin bowlers
+  add("Yuzvendra Chahal|Ravi Bishnoi|Varun Chakravarthy|Anil Kumble|Amit Mishra|Piyush Chawla|Rahul Sharma|Bhagwath Chandrasekhar|Erapalli Prasanna|Harbhajan Singh|Ravichandran Ashwin|Mankad Vinoo", "M","W","R","S");
+  add("Kuldeep Yadav|Bishan Singh Bedi|Maninder Singh|Murali Kartik|Pragyan Ojha|Ravindra Jadeja|Axar Patel", "M","W","L","S");
+  // Women's internationals
+  add("Mithali Raj|Smriti Mandhana|Jemimah Rodrigues|Shafali Verma|Anjum Chopra|Veda Krishnamurthy|Punam Raut|Pratika Rawal|Bharti Fulmali|Mona Meshram", "F","B","R","N");
+  add("Smriti Mandhana|Deepti Sharma|Radha Yadav|Ekta Bisht|Rajeshwari Gayakwad|Neetu David|Shubhangi Kulkarni|Yastika Bhatia", "F","B","L","N");
+  add("Harmanpreet Kaur|Deepti Sharma|Sneh Rana|Harleen Deol|Amanjot Kaur|Shreyanka Patil|Kashvee Gautam|Diana Edulji|Shubhangi Kulkarni", "F","A","R","S");
+  add("Jhulan Goswami|Renuka Singh|Arundhati Reddy|Meghna Singh|Pooja Vastrakar|Shikha Pandey", "F","W","R","P");
+  add("Radha Yadav|Ekta Bisht|Rajeshwari Gayakwad|Poonam Yadav|Neetu David|Nooshin Al Khadeer|Preeti Dimri", "F","W","L","S");
+  add("Richa Ghosh|Taniya Bhatia|Yastika Bhatia|Uma Chetry|Anagha Deshpande", "F","K","R","N");
+  add("Yastika Bhatia", "F","K","L","N");
+
+  const unique = new Map();
+  players.forEach(player => {
+    // A player's role and handedness are set once; explicit keeper records take priority.
+    const old = unique.get(player.name);
+    if (!old || player.role === "K") unique.set(player.name, player);
+  });
+  const byName = Object.fromEntries([...unique.values()].map(p => [p.name,p]));
+
+  const set = (name, values) => Object.assign(byName[name], values);
+  // Better-known batting positions and India captaincy facts.
+  ["Rohit Sharma","Shubman Gill","Ruturaj Gaikwad","KL Rahul","Shikhar Dhawan","Mayank Agarwal","Prithvi Shaw","Yashasvi Jaiswal","Abhishek Sharma","Sachin Tendulkar","Sourav Ganguly","Virender Sehwag","Gautam Gambhir","Sunil Gavaskar","Kris Srikkanth","Mithali Raj","Smriti Mandhana","Shafali Verma","Punam Raut","Pratika Rawal"].forEach(n => { if (byName[n]) byName[n].opener = true; });
+  ["Rohit Sharma","Virat Kohli","Shubman Gill","Ruturaj Gaikwad","KL Rahul","Hardik Pandya","Suryakumar Yadav","MS Dhoni","Sachin Tendulkar","Rahul Dravid","Sourav Ganguly","Virender Sehwag","Gautam Gambhir","Kapil Dev","Mohammad Azharuddin","Sunil Gavaskar","Mithali Raj","Harmanpreet Kaur","Smriti Mandhana","Jhulan Goswami","Anjum Chopra"].forEach(n => { if (byName[n]) byName[n].captain = true; });
+  // Franchise arrays are only supplied for players with a known recorded affiliation.
+  const ipl = {
+    "Rohit Sharma":["MI"],"Virat Kohli":["RCB"],"Shubman Gill":["GT","KKR"],"Ruturaj Gaikwad":["CSK"],
+    "KL Rahul":["DC","LSG","PBKS","RCB","SRH"],"Ravindra Jadeja":["CSK","GL","RR"],"Ravichandran Ashwin":["CSK","DC","PBKS","RR","RPS"],
+    "Hardik Pandya":["GT","MI"],"Axar Patel":["DC","PBKS"],"Washington Sundar":["CSK","RCB","SRH"],
+    "Jasprit Bumrah":["MI"],"Mohammed Shami":["GT","PBKS","SRH"],"Kuldeep Yadav":["DC","KKR"],
+    "Arshdeep Singh":["PBKS"],"Mohammed Siraj":["GT","RCB"],"Deepak Chahar":["CSK","MI"],
+    "Shardul Thakur":["CSK","DC","KKR","LSG","PBKS"],"Bhuvneshwar Kumar":["PWI","RCB","SRH"],
+    "Harshal Patel":["DC","PBKS","RCB","SRH"],"Yuzvendra Chahal":["MI","RCB","RR"],
+    "Rahul Tripathi":["CSK","KKR","RR","SRH"],"Suryakumar Yadav":["KKR","MI"],"Shreyas Iyer":["DC","KKR","PBKS"],
+    "Ishan Kishan":["MI","SRH"],"Sanju Samson":["DC","RR"],"Rishabh Pant":["DC","LSG"],
+    "Shikhar Dhawan":["DC","MI","PBKS","SRH"],"Mayank Agarwal":["PBKS","RCB","SRH"],"Prithvi Shaw":["DC"],
+    "Yashasvi Jaiswal":["RR"],"Abhishek Sharma":["DC","PBKS","SRH"],"Rinku Singh":["KKR"],"Tilak Varma":["MI"],
+    "Riyan Parag":["RR"],"Sai Sudharsan":["GT"],"Nitish Kumar Reddy":["SRH"],"Jitesh Sharma":["PBKS","RCB"],
+    "Dhruv Jurel":["RR"],"Ravi Bishnoi":["LSG","PBKS","RR"],"Avesh Khan":["DC","LSG","RR"],
+    "Prasidh Krishna":["GT","KKR","RR"],"Mukesh Kumar":["DC"],"Akash Deep":["RCB"],"Harshit Rana":["KKR"],
+    "Varun Chakravarthy":["KKR"],"T Natarajan":["SRH"],"Shivam Dube":["CSK","RR","RCB"],
+    "Krunal Pandya":["LSG","MI","RCB"],"Deepak Hooda":["CSK","LSG","RR","SRH"],"Venkatesh Iyer":["KKR","RCB"],
+    "Dinesh Karthik":["DC","KKR","MI","PBKS","RCB"],"MS Dhoni":["CSK","RPS"],"Rahul Dravid":["RR"],
+    "Sourav Ganguly":["DC","KKR"],"Virender Sehwag":["DC","PBKS"],"Yuvraj Singh":["DC","MI","PBKS","SRH"],
+    "Suresh Raina":["CSK","GL"],"Ajinkya Rahane":["CSK","DC","KKR","MI","RR"],"Murali Vijay":["CSK","DC","PBKS"],
+    "Robin Uthappa":["CSK","KKR","MI","RR","RCB"],"Yusuf Pathan":["KKR","RR","SRH"],"Irfan Pathan":["DC","KKR","PBKS","SRH"],
+    "Parthiv Patel":["CSK","DC","MI","RCB","SRH"],"Wriddhiman Saha":["CSK","GT","KKR","PBKS","SRH"],
+    "Anil Kumble":["RCB","RR"],"Harbhajan Singh":["CSK","KKR","MI"],"Zaheer Khan":["DC","MI","RCB"],
+    "Ishant Sharma":["DC","KKR","SRH"],"Ashish Nehra":["CSK","DC","MI","SRH"],"Munaf Patel":["MI","RR","SRH"],
+    "RP Singh":["DC","MI","RCB","Deccan"],"S Sreesanth":["Kochi","RR","PBKS"],"Praveen Kumar":["DC","PBKS","RCB","SRH"],
+    "Umesh Yadav":["DC","KKR","RCB"],"Vinay Kumar":["KKR","MI","RCB"],"Ajit Agarkar":["DC","KKR"],
+    "Mohammad Kaif":["RR"],"Ambati Rayudu":["CSK","MI","SRH"],"Kedar Jadhav":["CSK","DC","SRH"],"Stuart Binny":["MI","RR","RCB"]
+  };
+  Object.entries(ipl).forEach(([name,teams]) => { if (byName[name]) byName[name].ipl = teams; });
+  const wpl = {
+    "Harmanpreet Kaur":["MI"],"Smriti Mandhana":["RCB"],"Deepti Sharma":["UPW"],"Jemimah Rodrigues":["DC"],
+    "Richa Ghosh":["RCB"],"Shafali Verma":["DC"],"Renuka Singh":["GG"],"Radha Yadav":["DC","MI"],
+    "Sneh Rana":["GG"],"Poonam Yadav":["DC"],"Harleen Deol":["GG","UPW"],"Amanjot Kaur":["MI"],
+    "Arundhati Reddy":["DC","MI"],"Shreyanka Patil":["RCB"],"Kashvee Gautam":["GG"],"Uma Chetry":["UPW"],
+    "Bharti Fulmali":["GG"]
+  };
+  Object.entries(wpl).forEach(([name,teams]) => { if (byName[name]) byName[name].wpl = teams; });
+  window.CRICKET_PLAYERS = Object.values(byName);
+})();
