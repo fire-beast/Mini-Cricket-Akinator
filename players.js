@@ -37,6 +37,12 @@
   add("Richa Ghosh|Taniya Bhatia|Yastika Bhatia|Uma Chetry|Anagha Deshpande", "F","K","R","N");
   add("Yastika Bhatia", "F","K","L","N");
 
+
+  // Additional major internationals missing from the first curated pass.
+  add("Rahul Dravid|Ajay Jadeja|Manoj Tiwary|Dinesh Mongia|S Badrinath|Hemang Badani|Lalchand Rajput|Amit Bhandari", "M","B","R","N");
+  add("Ramesh Powar|Murali Kartik|Nikhil Chopra|Amit Mishra", "M","W","R","S");
+  add("Navdeep Saini|Siddarth Kaul|Irfan Pathan", "M","W","R","P");
+
   const unique = new Map();
   players.forEach(player => {
     const old = unique.get(player.name);
@@ -55,6 +61,10 @@
   const set = (name, values) => { if (byName[name]) Object.assign(byName[name], values); };
   // Light-hearted internet-meme clues; these are jokes, not career statistics.
   set("Shubman Gill",{memeTags:["sara"]});
+  set("Rahul Dravid",{role:"B",batting:"R",bowling:"N",debutEra:"1990s",opener:false,captain:true,ipl:["RCB","RR"]});
+  set("Ajay Jadeja",{role:"B",batting:"R",bowling:"N",debutEra:"1990s"});
+  set("Manoj Tiwary",{role:"B",batting:"R",bowling:"N",debutEra:"2000s"});
+  set("Dinesh Mongia",{role:"A",batting:"L",bowling:"S",debutEra:"2000s"});
   // Explicitly correct profiles for two players users have reported the game missing.
   set("Deepak Chahar",{role:"W",batting:"R",bowling:"P",debutEra:"2010s",ipl:["CSK","MI"]});
   set("Nitish Rana",{role:"B",batting:"L",bowling:"N",debutEra:"2020s"});
