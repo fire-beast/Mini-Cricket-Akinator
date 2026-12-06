@@ -74,9 +74,9 @@ When adding or editing a profile:
 
 The question wording and profile fields must use the same definitions. For example, a question about international debut decade must not use a player's IPL debut or domestic debut.
 
-## Original C++ version
+## Repository contents
 
-The original console-game source, akinator_main.cpp, has been removed from the current repository files as requested. Its previous committed version remains available in the repository's Git history and can be restored from the commit history if needed.
+This repository contains only the files required to run and document the current browser game. Legacy source files, compiled binaries and assets from the earlier console-game version are not part of the current project.
 
 ## Credits
 
