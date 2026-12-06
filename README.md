@@ -1,44 +1,64 @@
 # Mini Cricket Akinator 🏏
 
-A browser-based Indian cricket player guessing game. Think of an Indian international cricketer and answer a series of adaptive yes/no questions while Cricket Mind tries to guess the player.
+A free, browser-based guessing game. Think of an Indian international cricketer and let Cricket Mind narrow the player down through adaptive questions.
 
 ## Play online
 
-The live game is published on GitHub Pages at:
-
 **https://fire-beast.github.io/Mini-Cricket-Akinator/**
 
-## Features
+## Free by design
 
-- Responsive interface for desktop and mobile
-- Adaptive questions that choose the most useful available split
-- Unknown player facts are not treated as false answers
-- Yes, No, and Not sure answers
-- Previous-question navigation
-- Alternative guesses when the first guess is wrong
-- No account, backend, build step, or API key required
+- No paid APIs, API keys, subscriptions, accounts, or in-game purchases
+- No backend or database hosting bill
+- Runs locally in the browser with plain HTML, CSS, and JavaScript
+- Hosted free with GitHub Pages (subject to GitHub's published usage policies)
+- Google Fonts are optional visual polish; the game itself does not depend on them
+
+## Game features
+
+- 150+ Indian men's and women's international player profiles across generations
+- Role, batting hand, primary bowling style, wicketkeeping, opening, captaincy, IPL and WPL franchise questions
+- Adaptive question selection that scores each question by its expected ability to split remaining candidates
+- Unknown facts remain possible candidates; they are never silently treated as a "No"
+- Yes / No / Not sure answers, previous-question navigation, and alternate guesses
+- No external API calls during gameplay
 
 ## Run locally
 
-1. Download or clone this repository.
+1. Clone or download this repository.
 2. Open `index.html` in a modern browser.
 
-The app is built with plain HTML, CSS, and JavaScript, so there are no dependencies to install.
+No build step or package installation is required.
 
 ## Project structure
 
-- `index.html` — app structure and accessible controls
-- `styles.css` — responsive styling and animations
-- `app.js` — player data, adaptive question selection, and game state
-- `akinator_main.cpp` — original console version retained for reference
+- `index.html` — app structure
+- `styles.css` — responsive styling
+- `players.js` — curated player knowledge base
+- `app.js` — adaptive question engine and game state
+- `akinator_main.cpp` — original console version
 
-## Notes
+## Data quality and limitations
 
-The player pool is a curated set of Indian international cricketers, including men and women, past and present. It is not exhaustive and is not connected to a live squad or statistics API. Some historical franchise and career attributes are manually curated and should be periodically reviewed.
+The database is a manually curated starter knowledge base, not a complete official register or a live squad feed. It includes well-known men's and women's internationals from different eras. Franchise affiliations are recorded for players where populated; other values remain unknown. The database should be reviewed periodically and expanded as new players and career records are verified.
 
-## Deployment with GitHub Pages
+The game asks about primary playing roles and styles rather than every occasional skill. For example, a batter who bowls part-time is not automatically classified as a specialist bowler. Career descriptions and franchise history can vary by format and season. Unknown franchise history is retained as unknown rather than interpreted as no appearance.
 
-In the repository, open **Settings → Pages** and select **Deploy from a branch**, then choose **main** and **/(root)**. Save. GitHub Pages serves the root `index.html` as the site entry point. See the [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+## Sources and further verification
+
+Use official and established cricket references when reviewing or adding records:
+
+- [BCCI — Team India](https://www.bcci.tv/)
+- [ESPNcricinfo — Player profiles](https://www.espncricinfo.com/cricketers)
+- [Cricbuzz — Cricket profiles](https://www.cricbuzz.com/profiles)
+- [IPL — Teams and player information](https://www.iplt20.com/)
+- [Women's Premier League](https://www.wplt20.com/)
+
+These are reference destinations for future verification; the current local dataset is not automatically synced to those sites.
+
+## Contributing
+
+When adding a player, prefer verified facts and leave uncertain attributes unknown. Do not enter a guessed franchise, captaincy record, batting hand, or bowling style just to fill a field.
 
 ---
 
