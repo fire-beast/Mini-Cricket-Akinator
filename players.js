@@ -41,9 +41,13 @@
     const old = unique.get(player.name);
     if (!old) unique.set(player.name, player);
     else if (player.role === "K") {
-      // Preserve the first batting-hand record while enriching the role as keeper.
+      // Keep specialist keeper role but preserve a previously recorded batting hand.
       old.role = "K";
       old.keeper = true;
+    } else if (player.role === "A" && old.role !== "K") {
+      // Upgrade multi-skilled players to all-rounder without overwriting their batting hand.
+      old.role = "A";
+      old.bowling = player.bowling;
     }
   });
   const byName = Object.fromEntries([...unique.values()].map(p => [p.name,p]));
@@ -52,6 +56,8 @@
   set("Ishan Kishan",{batting:"L"});
   set("Rishabh Pant",{batting:"L"});
   set("Yastika Bhatia",{batting:"L"});
+  // Eligibility is known even when a specific franchise history is not.
+  Object.values(byName).forEach(player => { if (player.gender === "F") player.ipl = []; else player.wpl = []; });
   // Better-known batting positions and India captaincy facts.
   ["Rohit Sharma","Shubman Gill","Ruturaj Gaikwad","KL Rahul","Shikhar Dhawan","Mayank Agarwal","Prithvi Shaw","Yashasvi Jaiswal","Abhishek Sharma","Sachin Tendulkar","Sourav Ganguly","Virender Sehwag","Gautam Gambhir","Sunil Gavaskar","Kris Srikkanth","Mithali Raj","Smriti Mandhana","Shafali Verma","Punam Raut","Pratika Rawal"].forEach(n => { if (byName[n]) byName[n].opener = true; });
   ["Rohit Sharma","Virat Kohli","Shubman Gill","Ruturaj Gaikwad","KL Rahul","Hardik Pandya","Suryakumar Yadav","MS Dhoni","Sachin Tendulkar","Rahul Dravid","Sourav Ganguly","Virender Sehwag","Gautam Gambhir","Kapil Dev","Mohammad Azharuddin","Sunil Gavaskar","Mithali Raj","Harmanpreet Kaur","Smriti Mandhana","Jhulan Goswami","Anjum Chopra"].forEach(n => { if (byName[n]) byName[n].captain = true; });
