@@ -20,7 +20,7 @@ const bank=[
 ...["GG","DC","MI","RCB","UPW"].map(code=>({id:"wpl-"+code,category:"WOMEN'S PREMIER LEAGUE",text:"Has your player represented "+franchises[code]+" in the WPL?",get:p=>Array.isArray(p.wpl)?p.wpl.includes(code):null}))
 ];
 let candidates=[],asked=[],history=[],questionNumber=0,currentQuestion=null,guessedPlayer=null,eliminated=new Set();
-const maxQuestions=28;
+const maxQuestions=bank.length;
 function showPanel(id){panels.forEach(p=>$(p).classList.toggle("hidden",p!==id));}
 function updateProgress(){$("question-count").textContent=questionNumber+" / "+maxQuestions;$("progress-fill").style.width=Math.min(100,questionNumber/maxQuestions*100)+"%";}
 function snapshot(){history.push({candidates:candidates.slice(),asked:asked.slice(),questionNumber,currentQuestion,eliminated:[...eliminated]});}
