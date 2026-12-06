@@ -13,7 +13,6 @@ const bank=[
 {id:"bowl-P",category:"BOWLING",text:"Is your player primarily a pace bowler?",get:p=>p.bowling==="P"},
 {id:"bowl-S",category:"BOWLING",text:"Is your player primarily a spin bowler?",get:p=>p.bowling==="S"},
 {id:"bowl-N",category:"BOWLING",text:"Is your player not primarily a bowler?",get:p=>p.bowling==="N"},
-{id:"keeper",category:"PLAYING ROLE",text:"Has your player kept wicket in international cricket?",get:p=>p.keeper},
 {id:"opener",category:"BATTING",text:"Has your player regularly opened the batting for India?",get:p=>p.opener},
 {id:"captain",category:"LEADERSHIP",text:"Has your player captained India's senior international team?",get:p=>p.captain},
 {id:"era-pre1990",category:"CAREER ERA",text:"Did your player make their senior international debut before 1990?",get:p=>p.debutEra==="pre1990"},
