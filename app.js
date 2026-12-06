@@ -16,7 +16,7 @@
     {name:"Washington Sundar",role:"All-rounder · Spin",gender:"male",over30:false,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Jasprit Bumrah",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Mohammed Shami",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:true},
-    {name:"Kuldeep Yadav",role:"Bowler · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
+    {name:"Kuldeep Yadav",role:"Bowler · Spin",gender:"male",opener:false,keeper:false,allrounder:false,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Arshdeep Singh",role:"Bowler · Pace",gender:"male",over30:false,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Mohammed Siraj",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:true,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Deepak Chahar",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:true,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
@@ -44,7 +44,6 @@
 
   const questions = [
     ["gender","PLAYER PROFILE","Is your player a man?"],
-    ["over30","PLAYER PROFILE","Is your player over 30 years old?"],
     ["opener","BATTING","Is your player usually an opening batter?"],
     ["keeper","ROLE","Is your player a wicketkeeper?"],
     ["allrounder","ROLE","Is your player an all-rounder?"],
