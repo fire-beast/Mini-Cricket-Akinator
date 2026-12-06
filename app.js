@@ -32,26 +32,60 @@ function updateProgress(){$("question-count").textContent=questionNumber+" / "+m
 function snapshot(){history.push({candidates:candidates.slice(),asked:asked.slice(),answerLog:answerLog.slice(),questionNumber,currentQuestion,eliminated:[...eliminated]});}
 function restore(s){candidates=s.candidates.slice();asked=s.asked.slice();questionNumber=s.questionNumber;currentQuestion=s.currentQuestion;answerLog=s.answerLog.slice();eliminated=new Set(s.eliminated||[]);}
 function startGame(){candidates=players.slice();asked=[];history=[];answerLog=[];questionNumber=0;currentQuestion=null;guessedPlayer=null;eliminated=new Set();$("round-label").textContent="ROUND IN PROGRESS";updateProgress();nextStep();}
-function questionScore(q){let yes=0,no=0,unknown=0;for(const p of candidates){const v=q.get(p);if(v===true)yes++;else if(v===false)no++;else unknown++;}if(!yes||!no)return null;const n=candidates.length;return (yes*(yes+unknown)+no*(no+unknown))/(n*n)+(unknown/n)*0.45;}
-function chooseQuestion(){let best=null,score=Infinity;for(const q of bank){if(asked.includes(q.id))continue;const s=questionScore(q);if(s!==null&&s<score){score=s;best=q;}}return best;}
+function questionWeight(q){
+if(q.id.startsWith("meme-"))return 0.35;
+if(q.id.startsWith("ipl-")||q.id.startsWith("wpl-"))return 0.75;
+if(q.id.startsWith("era-"))return 0.8;
+if(q.id==="opener"||q.id==="captain")return 0.85;
+return 1;
+}
+function rankCandidatesWithScores(){
+const answered=answerLog.filter(a=>a.value!=="unsure");
+const ranked=candidates.map((player,index)=>{
+let score=0,known=0;
+for(const answer of answered){
+const q=bank.find(item=>item.id===answer.id);if(!q)continue;
+const value=q.get(player);if(value===null||value===undefined)continue;
+known++;
+const matches=value===(answer.value==="yes");
+score+=matches?questionWeight(q):-questionWeight(q)*0.9;
+}
+return {player,index,score,known,weight:Math.exp(Math.max(-20,Math.min(20,score*0.9)))};
+});
+const total=ranked.reduce((sum,item)=>sum+item.weight,0)||1;
+ranked.forEach(item=>item.confidence=item.weight/total);
+return ranked.sort((a,b)=>b.confidence-a.confidence||b.known-a.known||a.index-b.index);
+}
+function rankCandidates(){return rankCandidatesWithScores().map(item=>item.player);}
+function questionScore(q,ranked){
+let yes=0,no=0,unknown=0;
+for(const item of ranked){const value=q.get(item.player);if(value===true)yes+=item.confidence;else if(value===false)no+=item.confidence;else unknown+=item.confidence;}
+const known=yes+no;if(!yes||!no||!known)return null;
+return (2*Math.min(yes,no)/known)*(1-unknown*0.7);
+}
+function chooseQuestion(){
+const ranked=rankCandidatesWithScores();let best=null,bestScore=-1;
+for(const q of bank){if(asked.includes(q.id))continue;const score=questionScore(q,ranked);if(score!==null&&score>bestScore){bestScore=score;best=q;}}
+return best;
+}
 function nextStep(){
-candidates=candidates.filter(p=>!eliminated.has(p.name));
+candidates=players.filter(p=>!eliminated.has(p.name));
 if(!candidates.length){showResult("🤔","YOU'VE BEATEN ME","I couldn't find your player.","That player may be missing from my database. You can suggest them after the round.");return;}
-if(candidates.length===1||questionNumber>=maxQuestions){makeGuess(rankCandidates()[0]);return;}
-const q=chooseQuestion();if(!q){makeGuess(rankCandidates()[0]);return;}
+const ranked=rankCandidatesWithScores();
+if(candidates.length===1){makeGuess(ranked[0].player);return;}
+const answeredCount=answerLog.filter(a=>a.value!=="unsure").length;
+const top=ranked[0],second=ranked[1];
+if(answeredCount>=8&&top&&top.confidence>=0.62&&top.confidence-(second?.confidence||0)>=0.22){makeGuess(top.player);return;}
+if(questionNumber>=maxQuestions){makeGuess(ranked[0].player);return;}
+const q=chooseQuestion();if(!q){makeGuess(ranked[0].player);return;}
 currentQuestion=q;$("back-button").disabled=history.length===0;$("guess-back-button").disabled=history.length===0;
 $("question-category").textContent=q.category;$("question-text").textContent=q.text;
 $("round-label").textContent="NARROWING DOWN "+candidates.length+" PLAYERS";updateProgress();showPanel("question-panel");
 }
-function answer(value){if(!currentQuestion)return;snapshot();const q=currentQuestion;asked.push(q.id);answerLog.push({id:q.id,value});if(value!=="unsure"){const yes=value==="yes";candidates=candidates.filter(p=>{const v=q.get(p);return v===null||v===undefined||v===yes;});}questionNumber++;currentQuestion=null;nextStep();}
-function rankCandidates(){
-const answered=answerLog.filter(a=>a.value!=="unsure");
-return candidates.slice().map((player,index)=>{
-let supported=0;
-for(const answer of answered){const q=bank.find(item=>item.id===answer.id);if(!q)continue;const value=q.get(player);if(value!==null&&value!==undefined&&value===(answer.value==="yes"))supported++;}
-const coverage=answered.length?supported/answered.length:0;
-return {player,index,score:supported+coverage*0.2};
-}).sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.player);
+function answer(value){
+if(!currentQuestion)return;
+snapshot();const q=currentQuestion;asked.push(q.id);answerLog.push({id:q.id,value});
+questionNumber++;currentQuestion=null;nextStep();
 }
 function describe(p){const role=roleNames[p.role]||"Indian international cricketer";const hand=p.batting==="R"?"right-handed":p.batting==="L"?"left-handed":"";const bowl=p.bowling==="P"?"pace bowler":p.bowling==="S"?"spin bowler":"";return [role,hand?hand+" batter":"",bowl].filter(Boolean).join(" · ");}
 function makeGuess(p){
