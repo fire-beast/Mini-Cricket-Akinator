@@ -16,9 +16,11 @@ A free, browser-based guessing game. Think of an Indian international cricketer 
 
 ## Game features
 
-- 150+ Indian men's and women's international player profiles across generations
+- 166 curated Indian men's and women's international player profiles across generations
 - Role, batting hand, primary bowling style, wicketkeeping, opening, captaincy, debut era, IPL and WPL franchise questions, plus playful cricket meme clues
-- Adaptive question selection that scores each question by its expected ability to split remaining candidates, then ranks final guesses using the known answers
+- Adaptive question selection that splits the remaining candidate pool
+- Candidate filtering with a tolerance margin, so one inconsistent answer or imperfect database fact does not immediately eliminate the correct player
+- Final guesses are ranked from all known answers; the game avoids the old first-player-in-the-list tie bias
 - Unknown facts remain possible candidates; they are never silently treated as a "No"
 - Yes / No / Not sure answers, previous-question navigation, and alternate guesses
 - No external API calls during gameplay
