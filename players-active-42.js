@@ -53,7 +53,12 @@
   const players = rows.map(([name,gender,role,batting,bowling,ageOver30,opener,domesticState,captain,iplTitle,ipl,debutEra]) => ({
     name, gender, role, batting, bowling, keeper: role === "K",
     ageOver30, opener, domesticState, captain, iplTitle, ipl, debutEra,
-    commentator: false, activeInternational: true
+    commentator: false, activeInternational: true,
+    // High-confidence distinguishing career facts; unknowns must be added explicitly.
+    captainTestODI: ["Virat Kohli","Rohit Sharma","Shubman Gill","Harmanpreet Kaur"].includes(name),
+    internationalCenturies80: name === "Virat Kohli",
+    testMatches100: name === "Virat Kohli",
+    iplCaptainRCB: name === "Virat Kohli"
   }));
   window.CRICKET_PLAYERS = players;
 })();
