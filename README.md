@@ -17,8 +17,8 @@ A free, browser-based guessing game. Think of an Indian international cricketer 
 ## Game features
 
 - 150+ Indian men's and women's international player profiles across generations
-- Role, batting hand, primary bowling style, wicketkeeping, opening, captaincy, IPL and WPL franchise questions
-- Adaptive question selection that scores each question by its expected ability to split remaining candidates
+- Role, batting hand, primary bowling style, wicketkeeping, opening, captaincy, debut era, IPL and WPL franchise questions
+- Adaptive question selection that scores each question by its expected ability to split remaining candidates, then ranks final guesses using the known answers
 - Unknown facts remain possible candidates; they are never silently treated as a "No"
 - Yes / No / Not sure answers, previous-question navigation, and alternate guesses
 - No external API calls during gameplay
@@ -40,7 +40,7 @@ No build step or package installation is required.
 
 ## Data quality and limitations
 
-The database is a manually curated starter knowledge base, not a complete official register or a live squad feed. It includes well-known men's and women's internationals from different eras. Franchise affiliations are recorded for players where populated; other values remain unknown. The database should be reviewed periodically and expanded as new players and career records are verified.
+The database is a manually curated starter knowledge base, not a complete official register or a live squad feed. It includes well-known men's and women's internationals from different eras. Franchise affiliations are recorded for players where populated; other values remain unknown. Debut-era values are approximate decade groupings and are intentionally left unset when uncertain. The database should be reviewed periodically and expanded as new players and career records are verified.
 
 The game asks about primary playing roles and styles rather than every occasional skill. For example, a batter who bowls part-time is not automatically classified as a specialist bowler. Career descriptions and franchise history can vary by format and season. Unknown franchise history is retained as unknown rather than interpreted as no appearance.
 
