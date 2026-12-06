@@ -53,6 +53,9 @@
   });
   const byName = Object.fromEntries([...unique.values()].map(p => [p.name,p]));
   const set = (name, values) => { if (byName[name]) Object.assign(byName[name], values); };
+  // Light-hearted internet-meme clues; these are jokes, not career statistics.
+  set("Shubman Gill",{memeTags:["sara"]});
+  set("Shreyas Iyer",{memeTags:["dance-dhanashree"]});
   // Correct left-handed keepers whose first role record was entered with a default hand.
   set("Ishan Kishan",{batting:"L"});
   set("Rishabh Pant",{batting:"L"});
