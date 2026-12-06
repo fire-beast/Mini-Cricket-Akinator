@@ -16,6 +16,11 @@ const bank=[
 {id:"keeper",category:"PLAYING ROLE",text:"Has your player kept wicket in international cricket?",get:p=>p.keeper},
 {id:"opener",category:"BATTING",text:"Has your player regularly opened the batting for India?",get:p=>p.opener},
 {id:"captain",category:"LEADERSHIP",text:"Has your player captained India's senior international team?",get:p=>p.captain},
+{id:"era-pre1990",category:"CAREER ERA",text:"Did your player make their senior international debut before 1990?",get:p=>p.debutEra==="pre1990"},
+{id:"era-1990s",category:"CAREER ERA",text:"Did your player make their senior international debut in the 1990s?",get:p=>p.debutEra==="1990s"},
+{id:"era-2000s",category:"CAREER ERA",text:"Did your player make their senior international debut in the 2000s?",get:p=>p.debutEra==="2000s"},
+{id:"era-2010s",category:"CAREER ERA",text:"Did your player make their senior international debut in the 2010s?",get:p=>p.debutEra==="2010s"},
+{id:"era-2020s",category:"CAREER ERA",text:"Did your player make their senior international debut in the 2020s?",get:p=>p.debutEra==="2020s"},
 ...["CSK","DC","Deccan","GL","GT","KKR","Kochi","LSG","MI","PBKS","PWI","RCB","RR","RPS","SRH"].map(code=>({id:"ipl-"+code,category:"INDIAN PREMIER LEAGUE",text:"Has your player represented "+franchises[code]+" in the IPL?",get:p=>Array.isArray(p.ipl)?p.ipl.includes(code):null})),
 ...["GG","DC","MI","RCB","UPW"].map(code=>({id:"wpl-"+code,category:"WOMEN'S PREMIER LEAGUE",text:"Has your player represented "+franchises[code]+" in the WPL?",get:p=>Array.isArray(p.wpl)?p.wpl.includes(code):null}))
 ];
