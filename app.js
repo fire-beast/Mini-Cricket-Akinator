@@ -80,10 +80,11 @@ function answer(value){
 if(!currentQuestion)return;
 snapshot();const q=currentQuestion;asked.push(q.id);answerLog.push({id:q.id,value});
 if(value!=="unsure"){
-const expected=value==="yes";
-const matching=candidates.filter(p=>{const actual=q.get(p);return actual===null||actual===undefined||actual===expected;});
-if(matching.length)candidates=matching;
-else candidates=candidates.slice().sort((a,b)=>playerMatchScore(b).score-playerMatchScore(a).score);
+// Keep near-matches: a single wrong answer or imperfect profile fact must not kill the right player.
+const scored=candidates.map(player=>({player,score:playerMatchScore(player).score}));
+const best=Math.max(...scored.map(item=>item.score));
+const tolerant=scored.filter(item=>item.score>=best-1.25).map(item=>item.player);
+if(tolerant.length)candidates=tolerant;
 }
 questionNumber++;currentQuestion=null;nextStep();
 }
