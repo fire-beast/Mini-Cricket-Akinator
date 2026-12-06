@@ -8,7 +8,7 @@
     {name:"Virat Kohli",role:"Batter · Top order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:true,iplSRH:false,iplDC:false,delhi:true,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Shubman Gill",role:"Batter · Opening batter",gender:"male",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Ruturaj Gaikwad",role:"Batter · Opening batter",gender:"male",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"KL Rahul",role:"Wicketkeeper · Batter",gender:"male",over30:true,opener:true,keeper:true,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:true,commentary:false,sword:false,worldCupHattrick:false},
+    {name:"KL Rahul",role:"Wicketkeeper · Batter",gender:"male",over30:true,opener:true,keeper:true,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:true,iplSRH:false,iplDC:true,delhi:false,karnataka:true,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Ravindra Jadeja",role:"All-rounder · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:true,worldCupHattrick:false},
     {name:"Ravichandran Ashwin",role:"All-rounder · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:true,sword:false,worldCupHattrick:false},
     {name:"Hardik Pandya",role:"All-rounder · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:true,spinner:false,captain:true,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
@@ -23,17 +23,17 @@
     {name:"Shardul Thakur",role:"All-rounder · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Bhuvneshwar Kumar",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Harshal Patel",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Yuzvendra Chahal",role:"Bowler · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
+    {name:"Yuzvendra Chahal",role:"Bowler · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:true,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Rahul Tripathi",role:"Batter · Top order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Suryakumar Yadav",role:"Batter · Middle order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Shreyas Iyer",role:"Batter · Middle order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
+    {name:"Shreyas Iyer",role:"Batter · Middle order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Ishan Kishan",role:"Wicketkeeper · Batter",gender:"male",over30:false,opener:true,keeper:true,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Sanju Samson",role:"Wicketkeeper · Batter",gender:"male",over30:true,opener:true,keeper:true,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
+    {name:"Sanju Samson",role:"Wicketkeeper · Batter",gender:"male",over30:true,opener:true,keeper:true,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Rishabh Pant",role:"Wicketkeeper · Batter",gender:"male",over30:false,opener:false,keeper:true,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Shikhar Dhawan",role:"Batter · Opening batter",gender:"male",over30:true,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:true,karnataka:false,commentary:true,sword:false,worldCupHattrick:false},
     {name:"Mayank Agarwal",role:"Batter · Opening batter",gender:"male",over30:true,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:true,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Prithvi Shaw",role:"Batter · Opening batter",gender:"male",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:true,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Smriti Mandhana",role:"Batter · Opening batter",gender:"female",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
+    {name:"Smriti Mandhana",role:"Batter · Opening batter",gender:"female",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Deepti Sharma",role:"All-rounder · Spin",gender:"female",over30:false,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Harmanpreet Kaur",role:"Batter · All-rounder",gender:"female",over30:true,opener:false,keeper:false,allrounder:true,pacer:false,spinner:false,captain:true,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
     {name:"Jemimah Rodrigues",role:"Batter · Middle order",gender:"female",over30:false,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
@@ -57,7 +57,6 @@
     ["iplDC","IPL","Has your player represented Delhi Capitals?"],
     ["delhi","DOMESTIC CRICKET","Has your player represented Delhi in domestic cricket?"],
     ["karnataka","DOMESTIC CRICKET","Is your player associated with Karnataka cricket?"],
-    ["commentary","OFF THE FIELD","Has your player worked as a cricket commentator?"],
     ["sword","ICONIC MOMENT","Is your player known for celebrating milestones with a sword gesture?"],
     ["worldCupHattrick","WORLD CUP","Has your player taken a hat-trick in an ODI World Cup?"]
   ];
@@ -141,6 +140,7 @@
     }
     currentQuestion = question;
     $("back-button").disabled = history.length === 0;
+    $("guess-back-button").disabled = history.length === 0;
     $("question-category").textContent = question[1];
     $("question-text").textContent = question[2];
     $("round-label").textContent = "THINKING IT THROUGH";
@@ -149,7 +149,7 @@
   }
   function answer(value) {
     if (!currentQuestion) return;
-    history.push({candidates:candidates.slice(), asked:asked.slice(), questionNumber, currentQuestion});
+    history.push({candidates:candidates.slice(), asked:asked.slice(), questionNumber, currentQuestion, eliminatedGuesses:eliminatedGuesses.slice()});
     const key = currentQuestion[0];
     asked.push(key);
     if (value !== "unsure") {
@@ -224,6 +224,7 @@
     asked = previous.asked;
     questionNumber = previous.questionNumber;
     currentQuestion = previous.currentQuestion;
+    eliminatedGuesses = previous.eliminatedGuesses || [];
     $("back-button").disabled = history.length === 0;
     $("round-label").textContent = "ROUND IN PROGRESS";
     updateProgress();
@@ -235,6 +236,7 @@
   $("start-button").addEventListener("click", startGame);
   document.querySelectorAll("[data-answer]").forEach(button => button.addEventListener("click", () => answer(button.dataset.answer)));
   $("back-button").addEventListener("click", goBack);
+  $("guess-back-button").addEventListener("click", goBack);
   $("correct-button").addEventListener("click", correctGuess);
   $("wrong-button").addEventListener("click", wrongGuess);
   $("play-again-button").addEventListener("click", () => {
