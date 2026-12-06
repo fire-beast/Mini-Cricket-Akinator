@@ -1,255 +1,66 @@
 (() => {
-  "use strict";
-
-  // Curated gameplay data, not a live international squad feed.
-  // null means the game does not rely on that attribute to eliminate a player.
-  const players = [
-    {name:"Rohit Sharma",role:"Batter · Opening batter",gender:"male",over30:true,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Virat Kohli",role:"Batter · Top order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:true,iplSRH:false,iplDC:false,delhi:true,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Shubman Gill",role:"Batter · Opening batter",gender:"male",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Ruturaj Gaikwad",role:"Batter · Opening batter",gender:"male",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"KL Rahul",role:"Wicketkeeper · Batter",gender:"male",over30:true,opener:true,keeper:true,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:true,iplSRH:false,iplDC:true,delhi:false,karnataka:true,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Ravindra Jadeja",role:"All-rounder · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:true,worldCupHattrick:false},
-    {name:"Ravichandran Ashwin",role:"All-rounder · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:true,sword:false,worldCupHattrick:false},
-    {name:"Hardik Pandya",role:"All-rounder · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:true,spinner:false,captain:true,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Axar Patel",role:"All-rounder · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Washington Sundar",role:"All-rounder · Spin",gender:"male",over30:false,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Jasprit Bumrah",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Mohammed Shami",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:true},
-    {name:"Kuldeep Yadav",role:"Bowler · Spin",gender:"male",opener:false,keeper:false,allrounder:false,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Arshdeep Singh",role:"Bowler · Pace",gender:"male",over30:false,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Mohammed Siraj",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:true,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Deepak Chahar",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:true,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Shardul Thakur",role:"All-rounder · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:true,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:true,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Bhuvneshwar Kumar",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Harshal Patel",role:"Bowler · Pace",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Yuzvendra Chahal",role:"Bowler · Spin",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:true,captain:false,iplMI:false,iplCSK:false,iplRCB:true,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Rahul Tripathi",role:"Batter · Top order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Suryakumar Yadav",role:"Batter · Middle order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Shreyas Iyer",role:"Batter · Middle order",gender:"male",over30:true,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Ishan Kishan",role:"Wicketkeeper · Batter",gender:"male",over30:false,opener:true,keeper:true,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:true,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Sanju Samson",role:"Wicketkeeper · Batter",gender:"male",over30:true,opener:true,keeper:true,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:false,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Rishabh Pant",role:"Wicketkeeper · Batter",gender:"male",over30:false,opener:false,keeper:true,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Shikhar Dhawan",role:"Batter · Opening batter",gender:"male",over30:true,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:true,karnataka:false,commentary:true,sword:false,worldCupHattrick:false},
-    {name:"Mayank Agarwal",role:"Batter · Opening batter",gender:"male",over30:true,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:true,iplDC:false,delhi:false,karnataka:true,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Prithvi Shaw",role:"Batter · Opening batter",gender:"male",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:false,iplCSK:false,iplRCB:false,iplSRH:false,iplDC:true,delhi:true,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Smriti Mandhana",role:"Batter · Opening batter",gender:"female",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:true,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Deepti Sharma",role:"All-rounder · Spin",gender:"female",over30:false,opener:false,keeper:false,allrounder:true,pacer:false,spinner:true,captain:false,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Harmanpreet Kaur",role:"Batter · All-rounder",gender:"female",over30:true,opener:false,keeper:false,allrounder:true,pacer:false,spinner:false,captain:true,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Jemimah Rodrigues",role:"Batter · Middle order",gender:"female",over30:false,opener:false,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Richa Ghosh",role:"Wicketkeeper · Batter",gender:"female",over30:false,opener:false,keeper:true,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Renuka Singh",role:"Bowler · Pace",gender:"female",over30:false,opener:false,keeper:false,allrounder:false,pacer:true,spinner:false,captain:false,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false},
-    {name:"Shafali Verma",role:"Batter · Opening batter",gender:"female",over30:false,opener:true,keeper:false,allrounder:false,pacer:false,spinner:false,captain:false,iplMI:null,iplCSK:null,iplRCB:null,iplSRH:null,iplDC:null,delhi:false,karnataka:false,commentary:false,sword:false,worldCupHattrick:false}
-  ];
-
-  const questions = [
-    ["gender","PLAYER PROFILE","Is your player a man?"],
-    ["opener","BATTING","Is your player usually an opening batter?"],
-    ["keeper","ROLE","Is your player a wicketkeeper?"],
-    ["allrounder","ROLE","Is your player an all-rounder?"],
-    ["pacer","BOWLING","Is your player a fast bowler?"],
-    ["spinner","BOWLING","Is your player a spin bowler?"],
-    ["captain","LEADERSHIP","Has your player captained India at international level?"],
-    ["iplCSK","IPL","Has your player represented Chennai Super Kings?"],
-    ["iplMI","IPL","Has your player represented Mumbai Indians?"],
-    ["iplRCB","IPL","Has your player represented Royal Challengers Bengaluru?"],
-    ["iplSRH","IPL","Has your player represented Sunrisers Hyderabad?"],
-    ["iplDC","IPL","Has your player represented Delhi Capitals?"],
-    ["delhi","DOMESTIC CRICKET","Has your player represented Delhi in domestic cricket?"],
-    ["karnataka","DOMESTIC CRICKET","Is your player associated with Karnataka cricket?"],
-    ["sword","ICONIC MOMENT","Is your player known for celebrating milestones with a sword gesture?"],
-    ["worldCupHattrick","WORLD CUP","Has your player taken a hat-trick in an ODI World Cup?"]
-  ];
-
-  const $ = (id) => document.getElementById(id);
-  const panels = ["intro-panel","question-panel","guess-panel","result-panel"];
-  let candidates = [];
-  let asked = [];
-  let history = [];
-  let questionNumber = 0;
-  let currentQuestion = null;
-  let guessedPlayer = null;
-  let eliminatedGuesses = [];
-
-  function showPanel(id) {
-    panels.forEach(panel => $(panel).classList.toggle("hidden", panel !== id));
-  }
-  function updateProgress() {
-    $("question-count").textContent = questionNumber + " / " + questions.length;
-    $("progress-fill").style.width = Math.min(100, questionNumber / questions.length * 100) + "%";
-  }
-  function startGame() {
-    candidates = players.slice();
-    asked = [];
-    history = [];
-    questionNumber = 0;
-    guessedPlayer = null;
-    eliminatedGuesses = [];
-    $("round-label").textContent = "ROUND IN PROGRESS";
-    updateProgress();
-    nextStep();
-  }
-  function chooseQuestion() {
-    const available = questions.filter(([key]) => !asked.includes(key));
-    let best = null;
-    let bestScore = Infinity;
-    const total = candidates.length || 1;
-
-    for (const question of available) {
-      const key = question[0];
-      const yesCount = candidates.filter(player => {
-        const value = key === "gender" ? player.gender === "male" : player[key];
-        return value === true;
-      }).length;
-      const noCount = candidates.filter(player => {
-        const value = key === "gender" ? player.gender === "male" : player[key];
-        return value === false;
-      }).length;
-      const unknownCount = total - yesCount - noCount;
-
-      // Unknown facts stay in the candidate pool for either answer, so questions
-      // with lots of missing data are less useful than clean binary splits.
-      if (!yesCount || !noCount) continue;
-      const expectedRemaining = (
-        yesCount * (yesCount + unknownCount) +
-        noCount * (noCount + unknownCount)
-      ) / (total * total);
-      const score = expectedRemaining + (unknownCount / total) * 0.35;
-
-      if (score < bestScore) {
-        bestScore = score;
-        best = question;
-      }
-    }
-    return best;
-  }
-  function nextStep() {
-    candidates = candidates.filter(player => !eliminatedGuesses.includes(player.name));
-    if (!candidates.length) {
-      showResult("🤔","YOU'VE BEATEN ME","I couldn't find your player.","My current player pool doesn't include everyone. Try another round with a different player.");
-      return;
-    }
-    if (candidates.length === 1 || questionNumber >= questions.length) {
-      makeGuess(candidates[0]);
-      return;
-    }
-    const question = chooseQuestion();
-    if (!question) {
-      makeGuess(candidates[0]);
-      return;
-    }
-    currentQuestion = question;
-    $("back-button").disabled = history.length === 0;
-    $("guess-back-button").disabled = history.length === 0;
-    $("question-category").textContent = question[1];
-    $("question-text").textContent = question[2];
-    $("round-label").textContent = "THINKING IT THROUGH";
-    updateProgress();
-    showPanel("question-panel");
-  }
-  function answer(value) {
-    if (!currentQuestion) return;
-    history.push({candidates:candidates.slice(), asked:asked.slice(), questionNumber, currentQuestion, eliminatedGuesses:eliminatedGuesses.slice()});
-    const key = currentQuestion[0];
-    asked.push(key);
-    if (value !== "unsure") {
-      const expected = value === "yes";
-      candidates = candidates.filter(player => {
-        const trait = key === "gender" ? player.gender === "male" : player[key];
-        return trait === null || trait === undefined || trait === expected;
-      });
-    }
-    questionNumber++;
-    currentQuestion = null;
-    nextStep();
-  }
-  function makeGuess(player) {
-    guessedPlayer = player;
-    $("round-label").textContent = "FINAL ANSWER";
-    $("guess-name").textContent = player.name;
-    $("guess-role").textContent = player.role + " · India";
-    $("player-avatar").textContent = player.gender === "female" ? "🏏" : "🏏";
-    $("question-count").textContent = questionNumber + " QUESTIONS";
-    $("progress-fill").style.width = "100%";
-    const others = candidates.filter(p => p.name !== player.name).slice(0,4);
-    const box = $("other-guesses");
-    box.innerHTML = "";
-    if (others.length) {
-      const label = document.createElement("p");
-      label.textContent = "Or were you thinking of one of these?";
-      const list = document.createElement("div");
-      list.className = "candidate-list";
-      others.forEach(other => {
-        const button = document.createElement("button");
-        button.className = "candidate-choice";
-        button.textContent = other.name;
-        button.addEventListener("click", () => selectAlternate(other));
-        list.appendChild(button);
-      });
-      box.append(label,list);
-      box.classList.remove("hidden");
-    } else box.classList.add("hidden");
-    showPanel("guess-panel");
-  }
-  function selectAlternate(player) {
-    guessedPlayer = player;
-    $("guess-name").textContent = player.name;
-    $("guess-role").textContent = player.role + " · India";
-  }
-  function showResult(icon,kicker,title,copy) {
-    $("round-label").textContent = "ROUND COMPLETE";
-    $("result-icon").textContent = icon;
-    $("result-kicker").textContent = kicker;
-    $("result-title").textContent = title;
-    $("result-copy").textContent = copy;
-    showPanel("result-panel");
-  }
-  function correctGuess() {
-    showResult("🏆","WHAT A MATCH","Got it in " + questionNumber + (questionNumber === 1 ? " question!" : " questions!"),"I knew we were on the same wavelength. Want to challenge me again?");
-  }
-  function wrongGuess() {
-    if (guessedPlayer) eliminatedGuesses.push(guessedPlayer.name);
-    const remaining = candidates.filter(player => !eliminatedGuesses.includes(player.name));
-    if (!remaining.length) {
-      showResult("🫡","YOU WIN THIS ROUND","You've outsmarted me!","That player may be outside my current pool. Try another round and pick someone else.");
-      return;
-    }
-    candidates = remaining;
-    nextStep();
-  }
-  function goBack() {
-    const previous = history.pop();
-    if (!previous) return;
-    candidates = previous.candidates;
-    asked = previous.asked;
-    questionNumber = previous.questionNumber;
-    currentQuestion = previous.currentQuestion;
-    eliminatedGuesses = previous.eliminatedGuesses || [];
-    $("back-button").disabled = history.length === 0;
-    $("round-label").textContent = "ROUND IN PROGRESS";
-    updateProgress();
-    $("question-category").textContent = currentQuestion[1];
-    $("question-text").textContent = currentQuestion[2];
-    showPanel("question-panel");
-  }
-
-  $("start-button").addEventListener("click", startGame);
-  document.querySelectorAll("[data-answer]").forEach(button => button.addEventListener("click", () => answer(button.dataset.answer)));
-  $("back-button").addEventListener("click", goBack);
-  $("guess-back-button").addEventListener("click", goBack);
-  $("correct-button").addEventListener("click", correctGuess);
-  $("wrong-button").addEventListener("click", wrongGuess);
-  $("play-again-button").addEventListener("click", () => {
-    $("round-label").textContent = "READY WHEN YOU ARE";
-    $("question-count").textContent = "0 / " + questions.length;
-    $("progress-fill").style.width = "0";
-    showPanel("intro-panel");
-  });
-  document.addEventListener("keydown", event => {
-    if ($("question-panel").classList.contains("hidden")) return;
-    const key = event.key.toLowerCase();
-    if (key === "y") answer("yes");
-    if (key === "n") answer("no");
-    if (key === "u") answer("unsure");
-  });
+"use strict";
+const players=window.CRICKET_PLAYERS||[];
+const $=id=>document.getElementById(id);
+const panels=["intro-panel","question-panel","guess-panel","result-panel"];
+const franchises={CSK:"Chennai Super Kings",DC:"Delhi Capitals",Deccan:"Deccan Chargers",GL:"Gujarat Lions",GT:"Gujarat Titans",KKR:"Kolkata Knight Riders",Kochi:"Kochi Tuskers Kerala",LSG:"Lucknow Super Giants",MI:"Mumbai Indians",PBKS:"Punjab Kings",PWI:"Pune Warriors India",RCB:"Royal Challengers Bengaluru",RR:"Rajasthan Royals",RPS:"Rising Pune Supergiant",SRH:"Sunrisers Hyderabad",UPW:"UP Warriorz",GG:"Gujarat Giants"};
+const roleNames={B:"specialist batter",K:"wicketkeeper-batter",A:"all-rounder",W:"specialist bowler"};
+const bank=[
+{id:"gender",category:"PLAYER PROFILE",text:"Is your player a male cricketer?",get:p=>p.gender==="M"},
+...Object.entries(roleNames).map(([code,label])=>({id:"role-"+code,category:"PLAYING ROLE",text:"Is your player primarily a "+label+"?",get:p=>p.role===code})),
+{id:"bat-R",category:"BATTING",text:"Does your player bat right-handed?",get:p=>p.batting==="R"},
+{id:"bat-L",category:"BATTING",text:"Does your player bat left-handed?",get:p=>p.batting==="L"},
+{id:"bowl-P",category:"BOWLING",text:"Is your player primarily a pace bowler?",get:p=>p.bowling==="P"},
+{id:"bowl-S",category:"BOWLING",text:"Is your player primarily a spin bowler?",get:p=>p.bowling==="S"},
+{id:"bowl-N",category:"BOWLING",text:"Is your player not primarily a bowler?",get:p=>p.bowling==="N"},
+{id:"keeper",category:"PLAYING ROLE",text:"Has your player kept wicket in international cricket?",get:p=>p.keeper},
+{id:"opener",category:"BATTING",text:"Has your player regularly opened the batting for India?",get:p=>p.opener},
+{id:"captain",category:"LEADERSHIP",text:"Has your player captained India's senior international team?",get:p=>p.captain},
+...["CSK","DC","Deccan","GL","GT","KKR","Kochi","LSG","MI","PBKS","PWI","RCB","RR","RPS","SRH"].map(code=>({id:"ipl-"+code,category:"INDIAN PREMIER LEAGUE",text:"Has your player represented "+franchises[code]+" in the IPL?",get:p=>Array.isArray(p.ipl)?p.ipl.includes(code):null})),
+...["GG","DC","MI","RCB","UPW"].map(code=>({id:"wpl-"+code,category:"WOMEN'S PREMIER LEAGUE",text:"Has your player represented "+franchises[code]+" in the WPL?",get:p=>Array.isArray(p.wpl)?p.wpl.includes(code):null}))
+];
+let candidates=[],asked=[],history=[],questionNumber=0,currentQuestion=null,guessedPlayer=null,eliminated=new Set();
+const maxQuestions=28;
+function showPanel(id){panels.forEach(p=>$(p).classList.toggle("hidden",p!==id));}
+function updateProgress(){$("question-count").textContent=questionNumber+" / "+maxQuestions;$("progress-fill").style.width=Math.min(100,questionNumber/maxQuestions*100)+"%";}
+function snapshot(){history.push({candidates:candidates.slice(),asked:asked.slice(),questionNumber,currentQuestion,eliminated:[...eliminated]});}
+function restore(s){candidates=s.candidates.slice();asked=s.asked.slice();questionNumber=s.questionNumber;currentQuestion=s.currentQuestion;eliminated=new Set(s.eliminated||[]);}
+function startGame(){candidates=players.slice();asked=[];history=[];questionNumber=0;currentQuestion=null;guessedPlayer=null;eliminated=new Set();$("round-label").textContent="ROUND IN PROGRESS";updateProgress();nextStep();}
+function questionScore(q){let yes=0,no=0,unknown=0;for(const p of candidates){const v=q.get(p);if(v===true)yes++;else if(v===false)no++;else unknown++;}if(!yes||!no)return null;const n=candidates.length;return (yes*(yes+unknown)+no*(no+unknown))/(n*n)+(unknown/n)*0.45;}
+function chooseQuestion(){let best=null,score=Infinity;for(const q of bank){if(asked.includes(q.id))continue;const s=questionScore(q);if(s!==null&&s<score){score=s;best=q;}}return best;}
+function nextStep(){
+candidates=candidates.filter(p=>!eliminated.has(p.name));
+if(!candidates.length){showResult("🤔","YOU'VE BEATEN ME","I couldn't find your player.","That player may be missing from my database. You can suggest them after the round.");return;}
+if(candidates.length===1||questionNumber>=maxQuestions){makeGuess(candidates[0]);return;}
+const q=chooseQuestion();if(!q){makeGuess(candidates[0]);return;}
+currentQuestion=q;$("back-button").disabled=history.length===0;$("guess-back-button").disabled=history.length===0;
+$("question-category").textContent=q.category;$("question-text").textContent=q.text;
+$("round-label").textContent="NARROWING DOWN "+candidates.length+" PLAYERS";updateProgress();showPanel("question-panel");
+}
+function answer(value){if(!currentQuestion)return;snapshot();const q=currentQuestion;asked.push(q.id);if(value!=="unsure"){const yes=value==="yes";candidates=candidates.filter(p=>{const v=q.get(p);return v===null||v===undefined||v===yes;});}questionNumber++;currentQuestion=null;nextStep();}
+function describe(p){const role=roleNames[p.role]||"Indian international cricketer";const hand=p.batting==="R"?"right-handed":p.batting==="L"?"left-handed":"";const bowl=p.bowling==="P"?"pace bowler":p.bowling==="S"?"spin bowler":"";return [role,hand?hand+" batter":"",bowl].filter(Boolean).join(" · ");}
+function makeGuess(p){
+guessedPlayer=p;$("round-label").textContent="MY BEST MATCH";$("guess-name").textContent=p.name;$("guess-role").textContent=describe(p);$("player-avatar").textContent="🏏";$("question-count").textContent=questionNumber+" QUESTIONS";$("progress-fill").style.width="100%";
+const box=$("other-guesses");box.replaceChildren();const others=candidates.filter(x=>x.name!==p.name).slice(0,5);
+if(others.length){const label=document.createElement("p");label.textContent="Could it be one of these instead?";const list=document.createElement("div");list.className="candidate-list";others.forEach(other=>{const b=document.createElement("button");b.className="candidate-choice";b.textContent=other.name;b.addEventListener("click",()=>selectAlternate(other));list.appendChild(b);});box.append(label,list);box.classList.remove("hidden");}else box.classList.add("hidden");
+$("guess-back-button").disabled=history.length===0;showPanel("guess-panel");
+}
+function selectAlternate(p){guessedPlayer=p;$("guess-name").textContent=p.name;$("guess-role").textContent=describe(p);}
+function showResult(icon,kicker,title,copy){$("round-label").textContent="ROUND COMPLETE";$("result-icon").textContent=icon;$("result-kicker").textContent=kicker;$("result-title").textContent=title;$("result-copy").textContent=copy;showPanel("result-panel");}
+function wrongGuess(){if(guessedPlayer)eliminated.add(guessedPlayer.name);const left=candidates.filter(p=>!eliminated.has(p.name));if(!left.length){showResult("🫡","YOU WIN THIS ROUND","You've outsmarted me!","That player may not be in my database. Try another round or suggest an addition.");return;}candidates=left;nextStep();}
+function goBack(){const s=history.pop();if(!s)return;restore(s);$("round-label").textContent="ROUND IN PROGRESS";$("back-button").disabled=history.length===0;$("guess-back-button").disabled=history.length===0;updateProgress();if(currentQuestion){$("question-category").textContent=currentQuestion.category;$("question-text").textContent=currentQuestion.text;showPanel("question-panel");}else nextStep();}
+function reset(){candidates=[];asked=[];history=[];questionNumber=0;currentQuestion=null;guessedPlayer=null;eliminated=new Set();$("round-label").textContent="READY WHEN YOU ARE";$("question-count").textContent="0 / "+maxQuestions;$("progress-fill").style.width="0";showPanel("intro-panel");}
+$("start-button").addEventListener("click",startGame);
+document.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>answer(b.dataset.answer)));
+$("back-button").addEventListener("click",goBack);$("guess-back-button").addEventListener("click",goBack);
+$("correct-button").addEventListener("click",()=>showResult("🏆","WHAT A MATCH","Got it in "+questionNumber+(questionNumber===1?" question!":" questions!"),"Challenge me again?"));
+$("wrong-button").addEventListener("click",wrongGuess);$("play-again-button").addEventListener("click",reset);
+document.addEventListener("keydown",e=>{if($("question-panel").classList.contains("hidden"))return;const k=e.key.toLowerCase();if(k==="y")answer("yes");else if(k==="n")answer("no");else if(k==="u")answer("unsure");});
+$("question-count").textContent="0 / "+maxQuestions;
+document.querySelector(".hero-meta").innerHTML="<span>✦ "+players.length+" player profiles</span><span>✦ Adaptive questions</span><span>✦ Free to play</span>";
+$("intro-panel").querySelector(".intro-text > p:not(.mini-label)").textContent="Think of an Indian international cricketer in the database — men or women, across generations. I'll use smart questions to narrow it down.";
+$("intro-panel").querySelector(".intro-text h2").textContent="A bigger cricket brain. A tougher challenge.";
+$("intro-panel").querySelector(".intro-text .mini-label").textContent="FREE TO PLAY · NO SIGN-UP";
+document.querySelector(".disclaimer").textContent="Curated offline knowledge base. Career and franchise details are incomplete where marked unknown. No paid APIs, accounts, subscriptions or in-game purchases.";
+if(!players.length){$("start-button").disabled=true;$("intro-panel").querySelector(".intro-text > p:not(.mini-label)").textContent="The player database did not load. Please refresh.";}
 })();
