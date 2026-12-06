@@ -11,7 +11,7 @@
     }));
   };
   // Men's international batters
-  add("Virat Kohli|Rohit Sharma|Shubman Gill|Ruturaj Gaikwad|Ajinkya Rahane|Cheteshwar Pujara|Murali Vijay|Mayank Agarwal|Prithvi Shaw|Rahul Tripathi|Shreyas Iyer|Suryakumar Yadav|Aakash Chopra|Wasim Jaffer|VVS Laxman|Mohammad Azharuddin|Dilip Vengsarkar|Sunil Gavaskar|Kris Srikkanth|Navjot Singh Sidhu|Sanjay Manjrekar|Mohammad Kaif|Hanuma Vihari|Ambati Rayudu|Manish Pandey|Yashasvi Jaiswal|Sai Sudharsan|Abhishek Sharma|Rinku Singh|Tilak Varma|Shikhar Dhawan|Gautam Gambhir|Virender Sehwag|Sachin Tendulkar", "M","B","R","N");
+  add("Virat Kohli|Rohit Sharma|Shubman Gill|Ruturaj Gaikwad|Ajinkya Rahane|Cheteshwar Pujara|Murali Vijay|Mayank Agarwal|Prithvi Shaw|Nitish Rana|Rahul Tripathi|Shreyas Iyer|Suryakumar Yadav|Aakash Chopra|Wasim Jaffer|VVS Laxman|Mohammad Azharuddin|Dilip Vengsarkar|Sunil Gavaskar|Kris Srikkanth|Navjot Singh Sidhu|Sanjay Manjrekar|Mohammad Kaif|Hanuma Vihari|Ambati Rayudu|Manish Pandey|Yashasvi Jaiswal|Sai Sudharsan|Abhishek Sharma|Rinku Singh|Tilak Varma|Shikhar Dhawan|Gautam Gambhir|Virender Sehwag|Sachin Tendulkar", "M","B","R","N");
   add("Sourav Ganguly|Gautam Gambhir|Shikhar Dhawan|Yashasvi Jaiswal|Rinku Singh|Tilak Varma|Sai Sudharsan|Suresh Raina|Vinod Kambli|Yuvraj Singh|Robin Singh|Gautam Gambhir|Ravindra Jadeja|Rishabh Pant", "M","B","L","N");
   // Specialist wicketkeepers
   add("MS Dhoni|Dinesh Karthik|Sanju Samson|Rishabh Pant|Ishan Kishan|KL Rahul|Robin Uthappa|Parthiv Patel|Wriddhiman Saha|Naman Ojha|Kiran More|Syed Kirmani|Farokh Engineer|Nayan Mongia", "M","K","R","N");
@@ -55,6 +55,9 @@
   const set = (name, values) => { if (byName[name]) Object.assign(byName[name], values); };
   // Light-hearted internet-meme clues; these are jokes, not career statistics.
   set("Shubman Gill",{memeTags:["sara"]});
+  // Explicitly correct profiles for two players users have reported the game missing.
+  set("Deepak Chahar",{role:"W",batting:"R",bowling:"P",debutEra:"2010s",ipl:["CSK","MI"]});
+  set("Nitish Rana",{role:"B",batting:"L",bowling:"N",debutEra:"2020s"});
   set("Shreyas Iyer",{memeTags:["dance-dhanashree"]});
   // Correct left-handed keepers whose first role record was entered with a default hand.
   set("Ishan Kishan",{batting:"L"});
