@@ -15,6 +15,8 @@ const bank=[
 {id:"bowl-N",category:"BOWLING",text:"Is your player not primarily a bowler?",get:p=>p.bowling==="N"},
 {id:"opener",category:"BATTING",text:"Has your player regularly opened the batting for India?",get:p=>p.opener},
 {id:"captain",category:"LEADERSHIP",text:"Has your player captained India's senior international team?",get:p=>p.captain},
+{id:"meme-sara",category:"MEME CORNER 😂",text:"Does your cricketer like the word Sara? 😏",get:p=>p.memeTags?.includes("sara")||false},
+{id:"meme-dance",category:"MEME CORNER 😂",text:"Is your cricketer associated with that viral dance clip featuring Dhanashree Verma? 💃",get:p=>p.memeTags?.includes("dance-dhanashree")||false},
 {id:"era-pre1990",category:"CAREER ERA",text:"Did your player make their senior international debut before 1990?",get:p=>p.debutEra==="pre1990"},
 {id:"era-1990s",category:"CAREER ERA",text:"Did your player make their senior international debut in the 1990s?",get:p=>p.debutEra==="1990s"},
 {id:"era-2000s",category:"CAREER ERA",text:"Did your player make their senior international debut in the 2000s?",get:p=>p.debutEra==="2000s"},
