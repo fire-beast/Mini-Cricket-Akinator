@@ -1,67 +1,35 @@
 # Mini Cricket Akinator 🏏
 
-A free, browser-based guessing game. Think of an Indian international cricketer and let Cricket Mind narrow the player down through adaptive questions.
+A free, browser-based guessing game focused on a small shortlist of famous, active Indian international cricketers.
 
 ## Play online
 
-**https://fire-beast.github.io/Mini-Cricket-Akinator/**
+https://fire-beast.github.io/Mini-Cricket-Akinator/
 
-## Free by design
+## Scope
 
-- No paid APIs, API keys, subscriptions, accounts, or in-game purchases
-- No backend or database hosting bill
-- Runs locally in the browser with plain HTML, CSS, and JavaScript
-- Hosted free with GitHub Pages (subject to GitHub's published usage policies)
-- Google Fonts are optional visual polish; the game itself does not depend on them
-
-## Game features
-
-- 166 curated Indian men's and women's international player profiles across generations
-- Role, batting hand, primary bowling style, wicketkeeping, opening, captaincy, debut era, IPL and WPL franchise questions, plus playful cricket meme clues
-- Adaptive question selection that splits the remaining candidate pool
-- Known answers narrow the candidate pool directly; unknown profile facts are not treated as No
-- If a clue conflicts with every remaining profile, the game keeps the candidate pool rather than returning a misleading empty result
-- Unknown facts remain possible candidates; they are never silently treated as a "No"
-- Yes / No / Not sure answers, previous-question navigation, and alternate guesses
+- Small curated shortlist rather than a broad historical database
+- Includes well-known active men's and women's Indian senior internationals
+- Excludes players who have retired from international cricket, including Dinesh Karthik
+- Excludes retired legends, domestic-only players and obscure historical names
+- Handcrafted cricket questions about role, batting hand, bowling style, domestic state, captaincy, IPL and debut era
+- Unknown facts are not silently treated as No
+- Yes / No / Not sure answers, back navigation and a few alternative guesses
 - No external API calls during gameplay
 
 ## Run locally
 
-1. Clone or download this repository.
-2. Open `index.html` in a modern browser.
-
-No build step or package installation is required.
+Open `index.html` in a modern browser. No build step or package installation is required.
 
 ## Project structure
 
 - `index.html` — app structure
 - `styles.css` — responsive styling
-- `players.js` — curated player knowledge base
-- `app.js` — adaptive question engine and game state
+- `players.js` — compact curated player knowledge base
+- `app.js` — question selection and game state
 - `akinator_main.cpp` — original console version
 
-## Data quality and limitations
+## Data notes
 
-The database is a manually curated starter knowledge base, not a complete official register or a live squad feed. It includes well-known men's and women's internationals from different eras. Franchise affiliations are recorded for players where populated; other values remain unknown. Debut-era values are approximate decade groupings and are intentionally left unset when uncertain. The database should be reviewed periodically and expanded as new players and career records are verified.
+This is a manually curated shortlist, not a live squad feed. "Active" means not known to have retired from international cricket entirely; a player may have retired from one format while remaining active in another. Squad selection and player availability can change, so review the shortlist periodically. Player facts are explicit and should be verified before adding new names.
 
-The game asks about primary playing roles and styles rather than every occasional skill. For example, a batter who bowls part-time is not automatically classified as a specialist bowler. Career descriptions and franchise history can vary by format and season. Unknown franchise history is retained as unknown rather than interpreted as no appearance.
-
-## Sources and further verification
-
-Use official and established cricket references when reviewing or adding records:
-
-- [BCCI — Team India](https://www.bcci.tv/)
-- [ESPNcricinfo — Player profiles](https://www.espncricinfo.com/cricketers)
-- [Cricbuzz — Cricket profiles](https://www.cricbuzz.com/profiles)
-- [IPL — Teams and player information](https://www.iplt20.com/)
-- [Women's Premier League](https://www.wplt20.com/)
-
-These are reference destinations for future verification; the current local dataset is not automatically synced to those sites.
-
-## Contributing
-
-When adding a player, prefer verified facts and leave uncertain attributes unknown. Do not enter a guessed franchise, captaincy record, batting hand, or bowling style just to fill a field.
-
----
-
-Built by [fire-beast](https://github.com/fire-beast).
