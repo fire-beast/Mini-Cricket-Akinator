@@ -59,6 +59,32 @@
   });
   const byName = Object.fromEntries([...unique.values()].map(p => [p.name,p]));
   const set = (name, values) => { if (byName[name]) Object.assign(byName[name], values); };
+  // Core identification facts used by the handcrafted cricket decision path.
+  const facts = {
+    "Virat Kohli":{ageOver30:true,commentator:false,domesticState:"Delhi",worldCupCaptain:false,iplTitle:true},
+    "Aakash Chopra":{ageOver30:true,commentator:true,domesticState:"Delhi",worldCupCaptain:false,iplTitle:false,opener:true,debutEra:"2000s"},
+    "Rohit Sharma":{ageOver30:true,commentator:true,domesticState:"Mumbai",worldCupCaptain:true,iplTitle:true},
+    "MS Dhoni":{ageOver30:true,commentator:true,domesticState:"Jharkhand",worldCupCaptain:true,iplTitle:true},
+    "Sourav Ganguly":{ageOver30:true,commentator:true,domesticState:"Bengal",worldCupCaptain:true,iplTitle:false,debutEra:"1990s"},
+    "Shikhar Dhawan":{ageOver30:true,commentator:true,domesticState:"Delhi",worldCupCaptain:false,iplTitle:true},
+    "Gautam Gambhir":{ageOver30:true,commentator:true,domesticState:"Delhi",worldCupCaptain:false,iplTitle:true},
+    "Shreyas Iyer":{ageOver30:false,commentator:false,domesticState:"Mumbai",worldCupCaptain:false,iplTitle:true},
+    "KL Rahul":{ageOver30:true,commentator:false,domesticState:"Karnataka",worldCupCaptain:false,iplTitle:true},
+    "Mayank Agarwal":{ageOver30:true,commentator:false,domesticState:"Karnataka",worldCupCaptain:false,iplTitle:false},
+    "Deepak Chahar":{ageOver30:true,commentator:false,domesticState:"Rajasthan",worldCupCaptain:false,iplTitle:true},
+    "Ravindra Jadeja":{ageOver30:true,commentator:false,domesticState:"Saurashtra",worldCupCaptain:false,iplTitle:true},
+    "Ravichandran Ashwin":{ageOver30:true,commentator:true,domesticState:"Tamil Nadu",worldCupCaptain:false,iplTitle:true},
+    "Yuzvendra Chahal":{ageOver30:true,commentator:false,domesticState:"Haryana",worldCupCaptain:false,iplTitle:true},
+    "Suryakumar Yadav":{ageOver30:true,commentator:false,domesticState:"Mumbai",worldCupCaptain:true,iplTitle:true},
+    "Hardik Pandya":{ageOver30:true,commentator:false,domesticState:"Baroda",worldCupCaptain:true,iplTitle:true},
+    "Jasprit Bumrah":{ageOver30:true,commentator:false,domesticState:"Gujarat",worldCupCaptain:false,iplTitle:true},
+    "Mohammed Shami":{ageOver30:true,commentator:false,domesticState:"Bengal",worldCupCaptain:false,iplTitle:true},
+    "Shubman Gill":{ageOver30:false,commentator:false,domesticState:"Punjab",worldCupCaptain:false,iplTitle:true},
+    "Yashasvi Jaiswal":{ageOver30:false,commentator:false,domesticState:"Mumbai",worldCupCaptain:false,iplTitle:true},
+    "Ruturaj Gaikwad":{ageOver30:false,commentator:false,domesticState:"Maharashtra",worldCupCaptain:false,iplTitle:true},
+    "Nitish Rana":{ageOver30:false,commentator:false,domesticState:"Delhi",worldCupCaptain:false,iplTitle:true}
+  };
+  Object.entries(facts).forEach(([name,values])=>{if(byName[name])Object.assign(byName[name],values);});
   // Light-hearted internet-meme clues; these are jokes, not career statistics.
   set("Shubman Gill",{memeTags:["sara"]});
   set("Rahul Dravid",{role:"B",batting:"R",bowling:"N",debutEra:"1990s",opener:false,captain:true,ipl:["RCB","RR"]});
