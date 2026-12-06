@@ -11,7 +11,7 @@
     ["Ruturaj Gaikwad","M","B","R","N",false,true,"Maharashtra",true,true,["CSK"],"2020s"],
     ["Abhishek Sharma","M","A","L","S",false,true,"Punjab",false,true,["SRH"],"2020s"],
     ["Rinku Singh","M","B","L","N",false,false,"Uttar Pradesh",false,true,["KKR"],"2020s"],
-    ["Suryakumar Yadav","M","B","R","N",true,false,"Mumbai",true,true,["MI"],"2010s"],
+    ["Suryakumar Yadav","M","B","R","N",true,false,"Mumbai",true,true,["MI"],"2020s"],
     ["Shreyas Iyer","M","B","R","N",false,false,"Mumbai",true,true,["DC","KKR","PBKS"],"2010s"],
     ["Tilak Varma","M","B","L","N",false,false,"Hyderabad",false,true,["MI"],"2020s"],
     ["Ishan Kishan","M","K","L","N",false,false,"Jharkhand",false,true,["MI","SRH"],"2010s"],
